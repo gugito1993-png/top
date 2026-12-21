@@ -26,13 +26,14 @@ body {
   justify-content: center;
   text-align: center;
   color: rgb(13, 213, 227);
-  font-size: clamp(18px, 3vw, 35px);
-  gap: 16px;
+  font-size: clamp(20px, 2.6vw, 36px);
+  gap: 14px;
   padding: 24px 16px;
 }
 
 .site-header .logo {
-  max-width: 100%;
+  max-width: 180px;
+  width: 100%;
   height: auto;
 }
 
@@ -49,21 +50,33 @@ body {
 
 main.gallery {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
-  padding: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
 }
 
-main.gallery section,
-main.gallery figure {
+main.gallery > section,
+main.gallery > section > figure {
   margin: 0;
+  padding: 0;
+  width: 100%;
   min-width: 0;
+}
+
+main.gallery > section > figure {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 10px;
 }
 
 main.gallery img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
 }
 
 article.article {
@@ -77,9 +90,9 @@ article.article {
   max-width: 900px;
   margin: 0 auto;
   color: rgb(13, 213, 227);
-  font-size: clamp(20px, 3vw, 35px);
-  gap: 16px;
-  padding: 24px 16px;
+  font-size: clamp(20px, 2.5vw, 34px);
+  gap: 14px;
+  padding: 28px 16px;
 }
 
 footer.site-footer {
@@ -89,7 +102,7 @@ footer.site-footer {
   gap: 12px;
   text-align: center;
   color: rgba(233, 227, 227, 0.889);
-  font-size: clamp(14px, 2vw, 20px);
+  font-size: clamp(14px, 1.6vw, 18px);
   padding: 24px 16px;
 }
 
@@ -101,29 +114,10 @@ footer.site-footer iframe {
   border-radius: 8px;
 }
 
-/* პლანშეტი */
-@media (max-width: 900px) {
-  main.gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    padding: 14px;
-  }
-}
-
-/* ტელეფონი */
 @media (max-width: 600px) {
   main.gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    padding: 10px;
-  }
-
-  .site-header {
-    padding: 18px 12px;
-    gap: 10px;
+    gap: 12px;
+    padding: 12px;
   }
 }
-
-
-
-
