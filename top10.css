@@ -1,0 +1,60 @@
+
+
+
+
+
+body {
+    background-image: url("image/backgr.avif");
+    background-size: cover;
+}
+.site-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center; color:rgb(13, 213, 227); font-size: 35px;
+  gap: 22px;
+  padding: 30px;
+}
+header{display: flex;
+  flex-direction: column;
+  align-items: center;
+   justify-content: center;
+
+}
+main.gallery {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* ზუსტად 5 სვეტი 1 ხაზზე */
+  gap: 16px;                             /* მანძილი ფოტოებს შორის */
+  padding: 20px;
+}
+
+main.gallery section,
+main.gallery figure {
+  margin: 0;
+}
+
+main.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+article.article{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  grid-column: 1 / -1; /* თუ Grid-ის შიგნით მოხვდა */
+  color: rgb(13, 213, 227);
+  font-size: 35px;
+  gap: 22px;
+  padding: 30px;
+}
+footer.site-footer{
+  color: rgba(233, 227, 227, 0.889); font-size: 20px;
+}
+
