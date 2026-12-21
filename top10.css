@@ -1,37 +1,63 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-
-
-
+html,
+body {
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
 
 body {
-    background-image: url("image/backgr.avif");
-    background-size: cover;
+  background-image: url("image/backgr.avif");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: system-ui, -apple-system, sans-serif;
 }
+
 .site-header {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-align: center; color:rgb(13, 213, 227); font-size: 35px;
-  gap: 22px;
-  padding: 30px;
+  text-align: center;
+  color: rgb(13, 213, 227);
+  font-size: clamp(18px, 3vw, 35px);
+  gap: 16px;
+  padding: 24px 16px;
 }
-header{display: flex;
-  flex-direction: column;
-  align-items: center;
-   justify-content: center;
 
+.site-header .logo {
+  max-width: 100%;
+  height: auto;
 }
+
+.site-header a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header h1,
+.site-header p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
 main.gallery {
   display: grid;
-  grid-template-columns: repeat(5, 1fr); /* ზუსტად 5 სვეტი 1 ხაზზე */
-  gap: 16px;                             /* მანძილი ფოტოებს შორის */
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
   padding: 20px;
 }
 
 main.gallery section,
 main.gallery figure {
   margin: 0;
+  min-width: 0;
 }
 
 main.gallery img {
@@ -39,7 +65,9 @@ main.gallery img {
   width: 100%;
   height: auto;
 }
-article.article{
+
+article.article {
+  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -48,13 +76,54 @@ article.article{
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
-  grid-column: 1 / -1; /* თუ Grid-ის შიგნით მოხვდა */
   color: rgb(13, 213, 227);
-  font-size: 35px;
-  gap: 22px;
-  padding: 30px;
+  font-size: clamp(20px, 3vw, 35px);
+  gap: 16px;
+  padding: 24px 16px;
 }
-footer.site-footer{
-  color: rgba(233, 227, 227, 0.889); font-size: 20px;
+
+footer.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  color: rgba(233, 227, 227, 0.889);
+  font-size: clamp(14px, 2vw, 20px);
+  padding: 24px 16px;
 }
+
+footer.site-footer iframe {
+  width: 100%;
+  max-width: 320px;
+  height: 200px;
+  border: 0;
+  border-radius: 8px;
+}
+
+/* პლანშეტი */
+@media (max-width: 900px) {
+  main.gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px;
+  }
+}
+
+/* ტელეფონი */
+@media (max-width: 600px) {
+  main.gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .site-header {
+    padding: 18px 12px;
+    gap: 10px;
+  }
+}
+
+
+
 
